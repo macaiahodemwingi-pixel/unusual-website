@@ -185,7 +185,7 @@ footer {
 </nav>
 
 <header class="hero">
-    <h1>Creating the<br><span>Digital Future.</span></h1>
+    <h1>Creating the<br><span id="typing"></span></h1>
 
     <p>
         Welcome to my portfolio. I explore technology,
@@ -262,6 +262,40 @@ footer {
 <footer>
     UNUSUAL. | Portfolio
 </footer>
+<script>
+const words = ["Digital Future.", "Web Developer.", "Creative Designer.", "Tech Enthusiast."];
+let wordIndex = 0;
+let letterIndex = 0;
+let deleting = false;
 
+const typing = document.getElementById("typing");
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+
+    if (!deleting) {
+        typing.textContent = currentWord.substring(0, letterIndex + 1);
+        letterIndex++;
+
+        if (letterIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        typing.textContent = currentWord.substring(0, letterIndex - 1);
+        letterIndex--;
+
+        if (letterIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 60 : 100);
+}
+
+typeEffect();
+</script>
 </body>
 </html>
