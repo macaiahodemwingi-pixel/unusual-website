@@ -40,6 +40,7 @@ body::after {
     background: radial-gradient(circle at center,
     transparent, rgba(0,0,0,.55));
     z-index: -1;
+    pointer-events: none;
 }
 
 header {
@@ -105,7 +106,7 @@ nav a:hover {
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
-    transition: .3s;
+    transition: .3s ease;
     border: none;
     cursor: pointer;
 }
@@ -113,6 +114,12 @@ nav a:hover {
 .btn:hover {
     box-shadow: 0 0 20px #00cfff;
     transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .secondary {
@@ -155,7 +162,7 @@ section {
     border: 1px solid #00bfff55;
     border-radius: 12px;
     overflow: hidden;
-    transition: .3s;
+    transition: .3s ease;
     box-shadow: 0 0 12px #00bfff11;
 }
 
@@ -231,12 +238,101 @@ section {
     text-align: center;
 }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    border-top: 1px solid #00bfff33;
-    color: #888;
+/* ACC UPLOAD FORM */
+
+.upload-form {
+    margin-top: 25px;
 }
+
+.upload-form label {
+    display: block;
+    color: #00cfff;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.upload-form input,
+.upload-form textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #00bfff66;
+    background: #07111c;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+
+.upload-form input:focus,
+.upload-form textarea:focus {
+    border-color: #00cfff;
+    box-shadow: 0 0 12px #00bfff44;
+}
+
+.upload-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.upload-form input[type="file"] {
+    cursor: pointer;
+    border: 1px dashed #00cfff;
+}
+
+.upload-note {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.preview-grid img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #00cfff88;
+}
+
+#uploadStatus {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 7px;
+    line-height: 1.6;
+    display: none;
+}
+
+#uploadStatus.success {
+    display: block;
+    color: #7dffb0;
+    background: #0a2818;
+}
+
+#uploadStatus.error {
+    display: block;
+    color: #ff9999;
+    background: #301010;
+}
+
+#uploadStatus.info {
+    display: block;
+    color: #8edfff;
+    background: #071d2b;
+}
+
+.upload-submit {
+    width: 100%;
+}
+
+/* FLOATING SHINING DOTS */
 
 .particle {
     position: fixed;
@@ -244,10 +340,11 @@ footer {
     height: 3px;
     background: #00cfff;
     border-radius: 50%;
-    box-shadow: 0 0 10px #00cfff;
+    box-shadow: 0 0 9px #00cfff, 0 0 16px #008cff;
     pointer-events: none;
     z-index: -1;
-    animation: float 8s linear infinite;
+    animation: float 9s linear infinite,
+               sparkle 2.5s ease-in-out infinite alternate;
 }
 
 @keyframes float {
@@ -255,13 +352,41 @@ footer {
         transform: translateY(100vh);
         opacity: 0;
     }
-    20% {
-        opacity: 1;
-    }
+    20% { opacity: .8; }
     100% {
         transform: translateY(-10vh);
         opacity: 0;
     }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .2;
+        scale: .7;
+    }
+    to {
+        opacity: 1;
+        scale: 1.5;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #00bfff33;
+    color: #888;
+}
+
+#mouseGlow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(0,191,255,.10), transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
 }
 
 @media(max-width: 750px) {
@@ -285,6 +410,22 @@ footer {
     section {
         padding: 50px 5%;
     }
+
+    .panel {
+        padding: 22px;
+    }
+
+    #mouseGlow {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
@@ -307,92 +448,63 @@ footer {
 <!-- HOME -->
 
 <section id="home" class="hero">
-
     <h1>UNUSUAL STORE</h1>
-
     <p>Free Fire Accounts • Requests • Reliable Deals</p>
-
     <a href="#accounts" class="btn">EXPLORE ACCOUNTS</a>
-
 </section>
 
 <!-- AVAILABLE ACCOUNTS -->
 
 <section id="accounts">
-
     <div class="section-title">
         <h2>AVAILABLE <span>ACCOUNTS</span></h2>
         <p>Explore accounts available for sale</p>
     </div>
 
     <div class="cards">
-
         <div class="card">
             <img src="account1.jpg" alt="Free Fire Account 1">
-
             <div class="card-content">
                 <h3>ACCOUNT 01</h3>
                 <p>Contact admin for account details, price and availability.</p>
-
                 <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2001."
-                   class="btn" target="_blank" rel="noopener">
-                   ENQUIRE
-                </a>
+                   class="btn" target="_blank" rel="noopener">ENQUIRE</a>
             </div>
         </div>
 
         <div class="card">
             <img src="account2.jpg" alt="Free Fire Account 2">
-
             <div class="card-content">
                 <h3>ACCOUNT 02</h3>
                 <p>Contact admin for account details, price and availability.</p>
-
                 <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2002."
-                   class="btn" target="_blank" rel="noopener">
-                   ENQUIRE
-                </a>
+                   class="btn" target="_blank" rel="noopener">ENQUIRE</a>
             </div>
         </div>
 
         <div class="card">
             <img src="account3.jpg" alt="Free Fire Account 3">
-
             <div class="card-content">
                 <h3>ACCOUNT 03</h3>
                 <p>Contact admin for account details, price and availability.</p>
-
                 <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2003."
-                   class="btn" target="_blank" rel="noopener">
-                   ENQUIRE
-                </a>
+                   class="btn" target="_blank" rel="noopener">ENQUIRE</a>
             </div>
         </div>
-
     </div>
-
 </section>
 
 <!-- SENSITIVITY -->
 
 <section id="sensitivity">
-
     <div class="section-title">
         <h2>PREMIUM <span>SENSITIVITY</span></h2>
         <p>Get assistance with your Free Fire sensitivity settings</p>
     </div>
 
     <div class="panel">
-
-        <p>
-            Looking for sensitivity settings to improve your
-            gameplay and movement?
-        </p>
-
-        <p>
-            Contact admin for premium sensitivity assistance
-            and enquiries.
-        </p>
+        <p>Looking for sensitivity settings to improve your gameplay and movement?</p>
+        <p>Contact admin for premium sensitivity assistance and enquiries.</p>
 
         <div style="text-align:center;">
             <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20enquire%20about%20Premium%20Sensitivity."
@@ -400,30 +512,20 @@ footer {
                GET SENSITIVITY
             </a>
         </div>
-
     </div>
-
 </section>
 
 <!-- REQUEST -->
 
 <section id="request">
-
     <div class="section-title">
         <h2>PLACE A <span>REQUEST</span></h2>
         <p>Can't find the account you're looking for?</p>
     </div>
 
     <div class="panel">
-
-        <p>
-            Send admin your account requirements, budget
-            and preferences through WhatsApp.
-        </p>
-
-        <p>
-            Your request will be handled directly by admin.
-        </p>
+        <p>Send admin your account requirements, budget and preferences through WhatsApp.</p>
+        <p>Your request will be handled directly by admin.</p>
 
         <div style="text-align:center;">
             <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20place%20an%20account%20request."
@@ -431,60 +533,81 @@ footer {
                PLACE ACCOUNT REQUEST
             </a>
         </div>
-
     </div>
-
 </section>
 
-<!-- SELL YOUR ACCOUNT TO US -->
+<!-- SELL YOUR ACCOUNT -->
 
 <section id="sell">
-
     <div class="section-title">
         <h2>SELL YOUR ACCOUNT <span>TO US</span></h2>
-        <p>Want to sell your Free Fire account?</p>
+        <p>Submit an offer for private review</p>
     </div>
 
     <div class="panel">
-
         <p>
-            Have a Free Fire account you want to sell?
-            Send your account details and asking price
-            directly to admin for review.
+            Have an account offer? Submit your pictures and
+            offer details below for admin review.
         </p>
 
         <p>
             <strong style="color:#00cfff;">
-                Your submitted account will NOT be displayed publicly
-                on this website.
+                Submissions are private and will not appear
+                publicly on this website.
             </strong>
         </p>
 
-        <p>
-            Contact admin directly to discuss your offer.
-        </p>
+        <form id="uploadForm" class="upload-form">
 
-        <div style="text-align:center;">
-            <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20sell%20my%20Free%20Fire%20account.%20Please%20let%20me%20send%20you%20the%20details."
-               class="btn" target="_blank" rel="noopener">
-               SELL YOUR ACCOUNT
-            </a>
-        </div>
+            <label for="accDescription">Offer description</label>
+            <textarea id="accDescription"
+                maxlength="1000"
+                placeholder="Describe the account offer. Do not include passwords or login credentials."
+                required></textarea>
 
+            <label for="accPrice">Asking price (₦)</label>
+            <input type="number" id="accPrice"
+                min="1" step="1"
+                placeholder="Enter asking price"
+                required>
+
+            <label for="sellerContact">Contact number (optional)</label>
+            <input type="tel" id="sellerContact"
+                maxlength="20"
+                placeholder="Enter a contact number">
+
+            <label for="accImages">Upload account pictures</label>
+            <input type="file" id="accImages"
+                accept="image/jpeg,image/png,image/webp"
+                multiple required>
+
+            <p class="upload-note">
+                Select up to 6 pictures. JPG, PNG or WEBP only.
+                Maximum 5 MB per picture.
+                Do not upload passwords, Gmail details,
+                phone numbers shown in screenshots or recovery codes.
+            </p>
+
+            <div id="imagePreview" class="preview-grid"></div>
+
+            <button type="submit" class="btn upload-submit"
+                id="submitButton">
+                SUBMIT FOR REVIEW
+            </button>
+
+            <div id="uploadStatus" role="status" aria-live="polite"></div>
+        </form>
     </div>
-
 </section>
 
 <!-- ABOUT -->
 
 <section id="about">
-
     <div class="section-title">
         <h2>ABOUT <span>US</span></h2>
     </div>
 
     <div class="panel">
-
         <p>
             UNUSUAL STORE is a Free Fire gaming account
             platform for account enquiries, requests,
@@ -495,15 +618,12 @@ footer {
             Contact admin directly for information,
             enquiries and available services.
         </p>
-
     </div>
-
 </section>
 
 <!-- CONTACT -->
 
 <section id="contact" class="contact">
-
     <div class="section-title">
         <h2>CONTACT <span>ADMIN</span></h2>
         <p>For enquiries, offers and requests</p>
@@ -518,7 +638,6 @@ footer {
     </div>
 
     <div class="contact-buttons">
-
         <a href="https://wa.me/2347014763630"
            class="btn" target="_blank" rel="noopener">
            CHAT ON PRIMARY WHATSAPP
@@ -528,56 +647,240 @@ footer {
            class="btn secondary" target="_blank" rel="noopener">
            CHAT ON BACKUP WHATSAPP
         </a>
-
     </div>
-
 </section>
 
 <footer>
     <p>&copy; 2026 UNUSUAL STORE. All rights reserved.</p>
 </footer>
 
-<!-- PARTICLES -->
+<div id="mouseGlow"></div>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/*
+  SUPABASE SETUP:
+  Add your project URL and public anon key below.
+  Never put a service_role key in website code.
+*/
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const STORAGE_BUCKET = "acc-submissions";
+
+let supabaseClient = null;
+
+if (
+    window.supabase &&
+    SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
+    SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY"
+) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+}
+
+/* IMAGE PREVIEW */
+
+const imageInput = document.getElementById("accImages");
+const preview = document.getElementById("imagePreview");
+const form = document.getElementById("uploadForm");
+const statusBox = document.getElementById("uploadStatus");
+const submitButton = document.getElementById("submitButton");
+
+let previewURLs = [];
+
+function clearPreviews() {
+    previewURLs.forEach(url => URL.revokeObjectURL(url));
+    previewURLs = [];
+    preview.innerHTML = "";
+}
+
+imageInput.addEventListener("change", function() {
+    clearPreviews();
+
+    const files = Array.from(this.files);
+
+    if (files.length > 6) {
+        showStatus("Please select no more than 6 pictures.", "error");
+        this.value = "";
+        return;
+    }
+
+    for (const file of files) {
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            showStatus("Only JPG, PNG and WEBP images are allowed.", "error");
+            this.value = "";
+            clearPreviews();
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showStatus("Each picture must be 5 MB or smaller.", "error");
+            this.value = "";
+            clearPreviews();
+            return;
+        }
+
+        const url = URL.createObjectURL(file);
+        previewURLs.push(url);
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Selected picture preview";
+
+        preview.appendChild(img);
+    }
+});
+
+function showStatus(message, type) {
+    statusBox.textContent = message;
+    statusBox.className = type;
+}
+
+/* SUBMIT PRIVATE OFFER */
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!supabaseClient) {
+        showStatus(
+            "Upload storage is not connected yet. Supabase setup is required.",
+            "error"
+        );
+        return;
+    }
+
+    const files = Array.from(imageInput.files);
+
+    if (!files.length || files.length > 6) {
+        showStatus("Please select between 1 and 6 pictures.", "error");
+        return;
+    }
+
+    const description =
+        document.getElementById("accDescription").value.trim();
+
+    const price =
+        Number(document.getElementById("accPrice").value);
+
+    const contact =
+        document.getElementById("sellerContact").value.trim();
+
+    if (!description || !Number.isFinite(price) || price <= 0) {
+        showStatus("Please enter a description and valid price.", "error");
+        return;
+    }
+
+    for (const file of files) {
+        if (
+            !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+            file.size > 5 * 1024 * 1024
+        ) {
+            showStatus("One or more pictures are invalid or too large.", "error");
+            return;
+        }
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "UPLOADING...";
+    showStatus("Uploading your pictures securely. Please wait...", "info");
+
+    const submissionId = crypto.randomUUID();
+    const uploadedPaths = [];
+
+    try {
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const extension = file.type === "image/jpeg" ? "jpg" :
+                              file.type === "image/png" ? "png" : "webp";
+
+            const path = submissionId + "/" + crypto.randomUUID() + "." + extension;
+
+            const { error: uploadError } =
+                await supabaseClient.storage
+                    .from(STORAGE_BUCKET)
+                    .upload(path, file, {
+                        contentType: file.type,
+                        upsert: false
+                    });
+
+            if (uploadError) throw uploadError;
+
+            uploadedPaths.push(path);
+        }
+
+        const { error: databaseError } =
+            await supabaseClient
+                .from("acc_submissions")
+                .insert([{
+                    description: description,
+                    asking_price: price,
+                    contact: contact || null,
+                    image_paths: uploadedPaths
+                }]);
+
+        if (databaseError) throw databaseError;
+
+        showStatus(
+            "Your submission has been received successfully. Admin can review it privately.",
+            "success"
+        );
+
+        form.reset();
+        clearPreviews();
+
+    } catch (error) {
+        console.error("Submission error:", error);
+
+        // Remove any pictures uploaded before a failed submission.
+        if (uploadedPaths.length) {
+            await supabaseClient.storage
+                .from(STORAGE_BUCKET)
+                .remove(uploadedPaths);
+        }
+
+        showStatus(
+            "Submission failed. Please check the storage setup and try again.",
+            "error"
+        );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "SUBMIT FOR REVIEW";
+    }
+});
+
+/* FLOATING SHINING DOTS */
+
 for (let i = 0; i < 35; i++) {
-    let particle = document.createElement("div");
+    const particle = document.createElement("div");
     particle.className = "particle";
 
+    const size = 1 + Math.random() * 2.5;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
     particle.style.left = Math.random() * 100 + "vw";
+
     particle.style.animationDuration =
-        (5 + Math.random() * 8) + "s";
+        (6 + Math.random() * 10) + "s, " +
+        (1.5 + Math.random() * 3) + "s";
 
     particle.style.animationDelay =
-        Math.random() * 8 + "s";
+        (-Math.random() * 12) + "s, " +
+        (-Math.random() * 3) + "s";
 
     document.body.appendChild(particle);
 }
-</script>
 
-<!-- MOUSE GLOW -->
+/* MOUSE GLOW */
 
-<script>
 document.addEventListener("mousemove", function(e) {
-    let glow = document.getElementById("mouseGlow");
-
-    if (!glow) {
-        glow = document.createElement("div");
-        glow.id = "mouseGlow";
-
-        glow.style.position = "fixed";
-        glow.style.width = "250px";
-        glow.style.height = "250px";
-        glow.style.borderRadius = "50%";
-        glow.style.background =
-            "radial-gradient(circle, rgba(0,191,255,0.10), transparent 70%)";
-
-        glow.style.pointerEvents = "none";
-        glow.style.transform = "translate(-50%, -50%)";
-        glow.style.zIndex = "0";
-
-        document.body.appendChild(glow);
-    }
+    const glow = document.getElementById("mouseGlow");
 
     glow.style.left = e.clientX + "px";
     glow.style.top = e.clientY + "px";
