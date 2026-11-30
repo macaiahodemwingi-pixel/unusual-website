@@ -21,7 +21,60 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     scroll-behavior: smooth;
+	/* Animated background */
+body {
+    background: linear-gradient(-45deg, #020617, #07152e, #031b38, #020617);
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
 }
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Advanced card hover effects */
+.card, .project, .project-card, .project-box {
+    transition: transform 0.4s ease, box-shadow 0.4s ease,
+                border 0.4s ease;
+    border: 1px solid rgba(0, 140, 255, 0.2);
+}
+
+.card:hover, .project:hover, .project-card:hover, .project-box:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 0 20px #008cff,
+                0 0 40px rgba(0, 140, 255, 0.35);
+    border: 1px solid #00aaff;
+}
+
+/* Neon headings */
+h1, h2 {
+    text-shadow: 0 0 12px rgba(0, 140, 255, 0.3);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Glowing buttons */
+button, .btn, a.button {
+    transition: 0.3s ease;
+}
+
+button:hover, .btn:hover, a.button:hover {
+    box-shadow: 0 0 20px rgba(0, 140, 255, 0.6);
+    transform: scale(1.05);
+}
+}<script>
+const glow = document.getElementById("cursor-glow");
+
+document.addEventListener("mousemove", function(e) {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+</script>
 
 body {
     background: #080b14;
