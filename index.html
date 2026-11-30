@@ -3,426 +3,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNUSUAL | Portfolio</title>
-#cursor-glow {
-    position: fixed;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 140, 255, 0.15), transparent 70%);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-}
+<title>UNUSUAL STORE</title>
+
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
     font-family: Arial, sans-serif;
-    scroll-behavior: smooth;
-	/* Animated background */
-	<script>
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    particles = [];
-
-    for (let i = 0; i < 100; i++) {
-        particles.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            size: Math.random() * 2 + 1,
-            speedX: (Math.random() - 0.5) * 0.5,
-            speedY: (Math.random() - 0.5) * 0.5
-        });
-    }
+    background: #02040a;
+    color: white;
+    overflow-x: hidden;
 }
 
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach(p => {
-        p.x += p.speedX;
-        p.y += p.speedY;
-
-        if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0, 150, 255, 0.7)";
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#008cff";
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animateParticles);
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(rgba(2,4,10,.85), rgba(2,4,10,.90)),
+      url('PASTE_MADARA_IMAGE_URL_HERE');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -2;
 }
 
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
-animateParticles();
-</script>
-body {
-    background: linear-gradient(-45deg, #020617, #07152e, #031b38, #020617);
-    background-size: 400% 400%;
-    animation: bgMove 12s ease infinite;
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center,
+    transparent, rgba(0,0,0,.55));
+    z-index: -1;
 }
 
-@keyframes bgMove {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* Advanced card hover effects */
-.card, .project, .project-card, .project-box {
-    transition: transform 0.4s ease, box-shadow 0.4s ease,
-                border 0.4s ease;
-    border: 1px solid rgba(0, 140, 255, 0.2);
-}
-
-.card:hover, .project:hover, .project-card:hover, .project-box:hover {
-    transform: translateY(-12px) scale(1.03);
-    box-shadow: 0 0 20px #008cff,
-                0 0 40px rgba(0, 140, 255, 0.35);
-    border: 1px solid #00aaff;
-}
-
-/* Neon headings */
-h1, h2 {
-    text-shadow: 0 0 12px rgba(0, 140, 255, 0.3);
-}
-
-/* Smooth scrolling */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Glowing buttons */
-button, .btn, a.button {
-    transition: 0.3s ease;
-}
-
-button:hover, .btn:hover, a.button:hover {
-    box-shadow: 0 0 20px rgba(0, 140, 255, 0.6);
-    transform: scale(1.05);
-}<canvas id="particles"></canvas>
-}<script>
-const glow = document.getElementById("cursor-glow");
-
-document.addEventListener("mousemove", function(e) {
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-});
-</script>
-
-body {
-    background: #080b14;
-    color: #ffffff;
-}
-
-nav {
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    position: sticky;
-    top: 0;
-    background: #080b14;
-    z-index: 10;
+    padding: 18px 7%;
+    background: rgba(2,4,10,.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #00bfff55;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: bold;
-    color: #00d9ff;
+    color: #00cfff;
+    text-shadow: 0 0 15px #00cfff;
 }
 
 nav a {
     text-decoration: none;
     color: white;
-    margin-left: 20px;
+    margin-left: 18px;
+    font-size: 14px;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #00d9ff;
+    color: #00cfff;
 }
 
 .hero {
-    min-height: 90vh;
-    padding: 100px 8%;
+    min-height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: radial-gradient(circle at 80% 30%, #15315b, transparent 40%);
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 8vw, 80px);
-    line-height: 1.15;
-}
-
-.hero h1 span {
-    color: #00d9ff;
+    font-size: clamp(40px, 8vw, 80px);
+    color: #00cfff;
+    text-shadow: 0 0 25px #00cfff;
 }
 
 .hero p {
-    margin-top: 20px;
-    max-width: 600px;
-    line-height: 1.8;
-    color: #b9c3d5;
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 17px;
 }
 
 .btn {
     display: inline-block;
-    background: #00d9ff;
-    color: #080b14;
-    padding: 15px 25px;
-    border-radius: 8px;
-    margin-top: 30px;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #00bfff;
+    color: #02040a;
     text-decoration: none;
+    border-radius: 6px;
     font-weight: bold;
-    width: fit-content;
-    transition: 0.3s;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
 }
 
 .btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 20px #00d9ff60;
+    box-shadow: 0 0 20px #00cfff;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: transparent;
+    color: #00cfff;
+    border: 1px solid #00cfff;
 }
 
 section {
-    padding: 80px 8%;
+    padding: 65px 7%;
 }
 
-.title {
-    font-size: 35px;
-    color: #00d9ff;
-    margin-bottom: 25px;
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-.about {
-    background: #0d1220;
+.section-title h2 {
+    font-size: 30px;
+    color: white;
 }
 
-.about p {
-    color: #b9c3d5;
-    max-width: 750px;
-    line-height: 1.9;
+.section-title h2 span {
+    color: #00cfff;
 }
 
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+.section-title p {
+    color: #aaa;
+    margin-top: 10px;
 }
 
-.skill {
-    background: #111827;
-    border: 1px solid #26354b;
-    padding: 18px 25px;
-    border-radius: 10px;
-    color: #00d9ff;
-}
-
-.projects {
+.cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
 }
 
 .card {
-    background: #111827;
-    border: 1px solid #26354b;
-    padding: 30px;
-    border-radius: 15px;
-    transition: 0.3s;
+    background: rgba(4,10,20,.85);
+    border: 1px solid #00bfff55;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 0 12px #00bfff11;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    border-color: #00d9ff;
+    box-shadow: 0 0 20px #00bfff44;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #07111c;
+}
+
+.card-content {
+    padding: 20px;
 }
 
 .card h3 {
-    margin-bottom: 15px;
-    color: #00d9ff;
+    color: #00cfff;
+    margin-bottom: 10px;
 }
 
 .card p {
-    color: #b9c3d5;
-    line-height: 1.8;
+    color: #bbb;
+    line-height: 1.6;
 }
 
-.contact {
-    background: #0d1220;
+.card .btn {
+    width: 100%;
+    text-align: center;
 }
 
-.contact p {
-    color: #b9c3d5;
+.panel {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid #00bfff55;
+    background: rgba(4,10,20,.85);
+    border-radius: 12px;
+    box-shadow: 0 0 20px #00bfff15;
+}
+
+.panel p {
+    color: #ccc;
     line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.contact-number {
+    margin: 15px auto;
+    padding: 15px;
+    text-align: center;
+    max-width: 450px;
+    background: rgba(0,191,255,.08);
+    border: 1px solid #00bfff55;
+    border-radius: 8px;
+    color: #00cfff;
+    font-weight: bold;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-buttons .btn {
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
 }
 
 footer {
-    padding: 30px;
     text-align: center;
-    color: #8793a8;
-    border-top: 1px solid #26354b;
+    padding: 25px;
+    border-top: 1px solid #00bfff33;
+    color: #888;
 }
-#particles {
+
+.particle {
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 3px;
+    height: 3px;
+    background: #00cfff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00cfff;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
+    animation: float 8s linear infinite;
 }
 
-body > *:not(#particles) {
-    position: relative;
-    z-index: 1;
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
 }
 
-#cursor-glow {
-    z-index: 9999;
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">UNUSUAL.</div>
+<header>
+    <div class="logo">UNUSUAL STORE</div>
 
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
-
-<header class="hero">
-    <h1>Creating the<br><span id="typing"></span></h1>
-
-    <p>
-        Welcome to my portfolio. I explore technology,
-        web development, creativity and design.
-        I turn ideas into digital experiences.
-    </p>
-
-    <a href="#projects" class="btn">View My Projects</a>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#accounts">ACCOUNTS</a>
+        <a href="#sensitivity">SENSITIVITY</a>
+        <a href="#request">REQUEST</a>
+        <a href="#sell">SELL TO US</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
 </header>
 
-<section class="about" id="about">
-    <h2 class="title">About Me</h2>
+<!-- HOME -->
 
-    <p>
-        I'm an aspiring developer passionate about technology
-        and creativity. I'm learning how websites are built,
-        how designs work and how ideas can become real
-        digital projects.
-    </p>
+<section id="home" class="hero">
+
+    <h1>UNUSUAL STORE</h1>
+
+    <p>Free Fire Accounts • Requests • Reliable Deals</p>
+
+    <a href="#accounts" class="btn">EXPLORE ACCOUNTS</a>
+
 </section>
 
-<section id="skills">
-    <h2 class="title">My Skills</h2>
+<!-- AVAILABLE ACCOUNTS -->
 
-    <div class="skills">
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">Web Design</div>
-        <div class="skill">Technology</div>
-        <div class="skill">Creativity</div>
+<section id="accounts">
+
+    <div class="section-title">
+        <h2>AVAILABLE <span>ACCOUNTS</span></h2>
+        <p>Explore accounts available for sale</p>
     </div>
-</section>
 
-<section id="projects">
-    <h2 class="title">My Projects</h2>
-
-    <div class="projects">
+    <div class="cards">
 
         <div class="card">
-            <h3>Portfolio Website</h3>
-            <p>
-                My first website built using HTML
-                and CSS.
-            </p>
+            <img src="account1.jpg" alt="Free Fire Account 1">
+
+            <div class="card-content">
+                <h3>ACCOUNT 01</h3>
+                <p>Contact admin for account details, price and availability.</p>
+
+                <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2001."
+                   class="btn" target="_blank" rel="noopener">
+                   ENQUIRE
+                </a>
+            </div>
         </div>
 
         <div class="card">
-            <h3>Creative Design</h3>
-            <p>
-                Exploring graphics, digital art
-                and creative design.
-            </p>
+            <img src="account2.jpg" alt="Free Fire Account 2">
+
+            <div class="card-content">
+                <h3>ACCOUNT 02</h3>
+                <p>Contact admin for account details, price and availability.</p>
+
+                <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2002."
+                   class="btn" target="_blank" rel="noopener">
+                   ENQUIRE
+                </a>
+            </div>
         </div>
 
         <div class="card">
-            <h3>Future Projects</h3>
-            <p>
-                More digital projects, experiments
-                and ideas coming soon.
-            </p>
+            <img src="account3.jpg" alt="Free Fire Account 3">
+
+            <div class="card-content">
+                <h3>ACCOUNT 03</h3>
+                <p>Contact admin for account details, price and availability.</p>
+
+                <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20am%20interested%20in%20Account%2003."
+                   class="btn" target="_blank" rel="noopener">
+                   ENQUIRE
+                </a>
+            </div>
         </div>
 
     </div>
+
 </section>
 
-<section class="contact" id="contact">
-    <h2 class="title">Contact</h2>
-    <p>
-        Thanks for visiting my portfolio.
-        More projects are on the way.
-    </p>
+<!-- SENSITIVITY -->
+
+<section id="sensitivity">
+
+    <div class="section-title">
+        <h2>PREMIUM <span>SENSITIVITY</span></h2>
+        <p>Get assistance with your Free Fire sensitivity settings</p>
+    </div>
+
+    <div class="panel">
+
+        <p>
+            Looking for sensitivity settings to improve your
+            gameplay and movement?
+        </p>
+
+        <p>
+            Contact admin for premium sensitivity assistance
+            and enquiries.
+        </p>
+
+        <div style="text-align:center;">
+            <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20enquire%20about%20Premium%20Sensitivity."
+               class="btn" target="_blank" rel="noopener">
+               GET SENSITIVITY
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REQUEST -->
+
+<section id="request">
+
+    <div class="section-title">
+        <h2>PLACE A <span>REQUEST</span></h2>
+        <p>Can't find the account you're looking for?</p>
+    </div>
+
+    <div class="panel">
+
+        <p>
+            Send admin your account requirements, budget
+            and preferences through WhatsApp.
+        </p>
+
+        <p>
+            Your request will be handled directly by admin.
+        </p>
+
+        <div style="text-align:center;">
+            <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20place%20an%20account%20request."
+               class="btn" target="_blank" rel="noopener">
+               PLACE ACCOUNT REQUEST
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SELL YOUR ACCOUNT TO US -->
+
+<section id="sell">
+
+    <div class="section-title">
+        <h2>SELL YOUR ACCOUNT <span>TO US</span></h2>
+        <p>Want to sell your Free Fire account?</p>
+    </div>
+
+    <div class="panel">
+
+        <p>
+            Have a Free Fire account you want to sell?
+            Send your account details and asking price
+            directly to admin for review.
+        </p>
+
+        <p>
+            <strong style="color:#00cfff;">
+                Your submitted account will NOT be displayed publicly
+                on this website.
+            </strong>
+        </p>
+
+        <p>
+            Contact admin directly to discuss your offer.
+        </p>
+
+        <div style="text-align:center;">
+            <a href="https://wa.me/2347014763630?text=Hello%20Admin%2C%20I%20want%20to%20sell%20my%20Free%20Fire%20account.%20Please%20let%20me%20send%20you%20the%20details."
+               class="btn" target="_blank" rel="noopener">
+               SELL YOUR ACCOUNT
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>ABOUT <span>US</span></h2>
+    </div>
+
+    <div class="panel">
+
+        <p>
+            UNUSUAL STORE is a Free Fire gaming account
+            platform for account enquiries, requests,
+            account offers and gaming-related assistance.
+        </p>
+
+        <p>
+            Contact admin directly for information,
+            enquiries and available services.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <div class="section-title">
+        <h2>CONTACT <span>ADMIN</span></h2>
+        <p>For enquiries, offers and requests</p>
+    </div>
+
+    <div class="contact-number">
+        Primary: 07014763630
+    </div>
+
+    <div class="contact-number">
+        Backup: 07075117706
+    </div>
+
+    <div class="contact-buttons">
+
+        <a href="https://wa.me/2347014763630"
+           class="btn" target="_blank" rel="noopener">
+           CHAT ON PRIMARY WHATSAPP
+        </a>
+
+        <a href="https://wa.me/2347075117706"
+           class="btn secondary" target="_blank" rel="noopener">
+           CHAT ON BACKUP WHATSAPP
+        </a>
+
+    </div>
+
 </section>
 
 <footer>
-    UNUSUAL. | Portfolio
+    <p>&copy; 2026 UNUSUAL STORE. All rights reserved.</p>
 </footer>
+
+<!-- PARTICLES -->
+
 <script>
-const words = ["Digital Future.", "Web Developer.", "Creative Designer.", "Tech Enthusiast."];
-let wordIndex = 0;
-let letterIndex = 0;
-let deleting = false;
+for (let i = 0; i < 35; i++) {
+    let particle = document.createElement("div");
+    particle.className = "particle";
 
-const typing = document.getElementById("typing");
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
 
-function typeEffect() {
-    const currentWord = words[wordIndex];
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
 
-    if (!deleting) {
-        typing.textContent = currentWord.substring(0, letterIndex + 1);
-        letterIndex++;
+    document.body.appendChild(particle);
+}
+</script>
 
-        if (letterIndex === currentWord.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1200);
-            return;
-        }
-    } else {
-        typing.textContent = currentWord.substring(0, letterIndex - 1);
-        letterIndex--;
+<!-- MOUSE GLOW -->
 
-        if (letterIndex === 0) {
-            deleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-        }
+<script>
+document.addEventListener("mousemove", function(e) {
+    let glow = document.getElementById("mouseGlow");
+
+    if (!glow) {
+        glow = document.createElement("div");
+        glow.id = "mouseGlow";
+
+        glow.style.position = "fixed";
+        glow.style.width = "250px";
+        glow.style.height = "250px";
+        glow.style.borderRadius = "50%";
+        glow.style.background =
+            "radial-gradient(circle, rgba(0,191,255,0.10), transparent 70%)";
+
+        glow.style.pointerEvents = "none";
+        glow.style.transform = "translate(-50%, -50%)";
+        glow.style.zIndex = "0";
+
+        document.body.appendChild(glow);
     }
 
-    setTimeout(typeEffect, deleting ? 60 : 100);
-}
-
-typeEffect();
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
 </script>
+
 </body>
 </html>
